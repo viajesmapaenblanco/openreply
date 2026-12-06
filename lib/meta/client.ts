@@ -970,7 +970,9 @@ export async function subscribeInstagramAccountToWebhooks(
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify({
-        subscribed_fields: ["comments", "messages"],
+        // messaging_postbacks carries button taps (follow gate "I'm following",
+        // reveal buttons); without it Meta never delivers the tap.
+        subscribed_fields: ["comments", "messages", "messaging_postbacks"],
       }),
     }
   );
